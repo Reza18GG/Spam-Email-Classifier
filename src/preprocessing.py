@@ -1,13 +1,6 @@
 import pandas as  pd 
 import re
-from sklearn.preprocessing import StandardScaler
-from scipy.sparse import hstack, csr_matrix
 from pathlib import Path
-
-from collections import Counter
-from sklearn.model_selection import train_test_split
-from sklearn.feature_extraction.text import TfidfVectorizer
-
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 path =  PROJECT_ROOT / 'data' / 'enron_spam_data.csv'

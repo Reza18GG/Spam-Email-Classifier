@@ -79,13 +79,12 @@ def train_model(df):
     )
 
 
-def cal_model(y_pred_train, y_pred_test, y_train, y_test):
+def eval_metric(y_pred_train, y_pred_test, y_train, y_test):
 
     datasets = {
         'Train': (y_train, y_pred_train),
         'Test': (y_test, y_pred_test)
     }
-    results = []
     for name, (y_true, y_pred) in datasets.items():
 
         acc = accuracy_score(y_true, y_pred)
@@ -94,16 +93,7 @@ def cal_model(y_pred_train, y_pred_test, y_train, y_test):
         f1 = f1_score(y_true, y_pred)
 
         confusion = confusion_matrix(y_true, y_pred)
-        CR = classification_report(y_true, y_pred)
-        results.append({
-            'name': name,
-            'accuracy': acc,
-            'precision': precision,
-            'recall': recall,
-            'f1': f1,
-            'confusion_matrix': confusion,
-            'classification_report': CR
-        })
+        CR = classification_report(y_true, y_pred)  
 
         print(f'\n\n ==> {name} Metrics <==')
 
@@ -123,13 +113,13 @@ def main():
     df = data_loader()
     pipeline, y_pred_train, y_pred_test, y_train, y_test = train_model(df)
 
-    cal_model(
+    eval_metric(
         y_pred_train,
         y_pred_test,
         y_train,
         y_test
     )
 
-    # save_model(pipeline, './models/spam_ham_model.pkl')
+    save_model(pipeline, './models/spam_ham_model.pkl')
 if __name__ == '__main__':
     main()
