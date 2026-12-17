@@ -20,7 +20,7 @@ def text_cleaning(text):
     text = re.sub(r'[^a-zA-Z0-9\s]', '', text)
     return text
 
-def data_create(df):
+def data_cleaner(df):
     df = df.drop(columns='Unnamed: 0', axis=1)
     df["year"] = df["Date"].dt.year
     df["month"] = df["Date"].dt.month
@@ -34,8 +34,8 @@ def data_create(df):
     return df
 def main():
     df = data_loader()
-    df = data_create(df)
-    print(df.head(10))
+    df = data_cleaner(df)
+    print(df.sample(10))
 
 if __name__ == "__main__":
     main()
